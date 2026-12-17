@@ -44,6 +44,7 @@
 
 .value {
   display: flex;
+  white-space: nowrap;
   align-items: baseline;
   gap: 12px;
   margin: 0;
@@ -79,7 +80,29 @@
   color: var(--color-text-assistive);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
+  .stats {
+    min-height: 0;
+    padding: 96px 40px;
+  }
+  .number {
+    font-size: 56px;
+  }
+  .unit {
+    font-size: 24px;
+  }
+  .value {
+    gap: 8px;
+  }
+  .desc {
+    font-size: 18px;
+  }
+  .label {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 640px) {
   .stats {
     min-height: 0;
     gap: 48px;

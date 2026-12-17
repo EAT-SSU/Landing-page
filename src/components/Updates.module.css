@@ -24,6 +24,11 @@
 }
 
 @media (max-width: 1200px) {
+  .updates {
+    min-height: 0;
+    padding: 96px 0;
+    gap: 56px;
+  }
   .list {
     gap: 32px;
   }
@@ -32,7 +37,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .updates {
     min-height: 0;
     gap: 40px;

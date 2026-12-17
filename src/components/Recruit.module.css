@@ -29,6 +29,12 @@
   color: var(--color-text-alternative);
 }
 
+@media (max-width: 1024px) {
+  .recruit {
+    min-height: 320px;
+  }
+}
+
 @media (max-width: 768px) {
   .recruit {
     min-height: 0;

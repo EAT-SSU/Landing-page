@@ -21,6 +21,19 @@
   width: 220px;
 }
 
+@media (max-width: 1024px) {
+  .partners {
+    min-height: 0;
+    padding: 80px 40px;
+  }
+  .list {
+    gap: 32px 56px;
+  }
+  .list img {
+    width: 180px;
+  }
+}
+
 @media (max-width: 768px) {
   .partners {
     min-height: 0;
