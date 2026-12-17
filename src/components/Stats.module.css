@@ -1,0 +1,105 @@
+/* Figma 56:4356 — y2500, h800, 좌우 160 */
+.stats {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 80px;
+  max-width: var(--page-max);
+  min-height: 800px;
+  margin: 0 auto;
+  padding: 120px var(--page-gutter);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.list {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+}
+
+.item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.item + .item {
+  border-left: 2px solid var(--color-divider);
+}
+
+.label {
+  font-size: var(--fs-body2);
+  font-weight: 500;
+  line-height: var(--lh-body2);
+  color: var(--color-text-alternative);
+}
+
+.value {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+}
+
+.number {
+  font-size: var(--fs-stat);
+  font-weight: 600;
+  line-height: var(--lh-heading);
+  letter-spacing: -0.04em;
+}
+
+.unit {
+  font-size: var(--fs-heading2);
+  font-weight: 700;
+  line-height: var(--lh-heading);
+}
+
+.desc {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: var(--fs-body1);
+  font-weight: 500;
+  line-height: var(--lh-body1);
+}
+
+.caption {
+  align-self: flex-end;
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  line-height: var(--lh-caption);
+  color: var(--color-text-assistive);
+}
+
+@media (max-width: 768px) {
+  .stats {
+    min-height: 0;
+    gap: 48px;
+    padding: 72px 20px;
+  }
+  .body {
+    gap: 24px;
+  }
+  .list {
+    flex-direction: column;
+  }
+  .item {
+    gap: 12px;
+    padding: 28px 0;
+  }
+  .item + .item {
+    border-left: 0;
+    border-top: 1px solid var(--color-divider);
+  }
+  .caption {
+    align-self: center;
+  }
+}

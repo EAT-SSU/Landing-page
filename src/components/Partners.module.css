@@ -1,0 +1,35 @@
+.partners {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: 40px 20px;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 40px 80px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list img {
+  width: 220px;
+}
+
+@media (max-width: 768px) {
+  .partners {
+    min-height: 0;
+    padding: 56px 20px;
+  }
+  .list {
+    gap: 28px 36px;
+  }
+  .list img {
+    width: 140px;
+  }
+}

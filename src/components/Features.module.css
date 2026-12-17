@@ -1,0 +1,160 @@
+/* Figma 56:4355 — y1300, h1200, 제목과 카드 줄 사이 80 */
+.features {
+  --card-w: 250px; /* Focus=off */
+  --card-w-active: 350px; /* Focus=on */
+  --screen-w: 180px;
+  --screen-w-active: 250px;
+  --card-gap: 100px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 80px;
+  min-height: 1200px;
+  padding: 120px 0;
+  overflow: hidden;
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+}
+
+.track {
+  position: relative;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: var(--card-gap);
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform: translateX(calc(-1 * (var(--active) * (var(--card-w) + var(--card-gap)) + var(--card-w-active) / 2)));
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  width: var(--card-w);
+  text-align: center;
+  transition:
+    width 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    gap 0.6s ease;
+}
+
+.cardButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 20px;
+}
+
+.active .cardButton {
+  cursor: default;
+}
+
+.screen {
+  width: var(--screen-w);
+  border: 5px solid var(--color-surface);
+  border-radius: 20px;
+  background: var(--color-surface);
+  transition:
+    width 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    border-width 0.6s ease,
+    border-radius 0.6s ease,
+    box-shadow 0.6s ease;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  font-size: var(--fs-body2);
+  font-weight: 500;
+  line-height: var(--lh-body2);
+  transition: font-size 0.4s ease;
+}
+
+.desc {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--fs-body4);
+  font-weight: 500;
+  line-height: var(--lh-body);
+  color: var(--color-text-alternative);
+  transition: font-size 0.4s ease;
+}
+
+.active {
+  width: var(--card-w-active);
+  gap: 48px;
+}
+
+.active .screen {
+  width: var(--screen-w-active);
+  border-width: 8px;
+  border-radius: 28px;
+  box-shadow: var(--shadow-screen-focus);
+}
+
+.active .title {
+  font-size: var(--fs-heading2);
+  font-weight: 700;
+  line-height: var(--lh-heading);
+}
+
+.active .desc {
+  font-size: var(--fs-body1);
+  line-height: var(--lh-body1);
+}
+
+@media (max-width: 1024px) {
+  .features {
+    --card-w: 200px;
+    --card-w-active: 300px;
+    --screen-w: 150px;
+    --screen-w-active: 220px;
+    --card-gap: 48px;
+    min-height: 0;
+    gap: 56px;
+    padding: 96px 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .features {
+    --card-w: 140px;
+    --card-w-active: 240px;
+    --screen-w: 110px;
+    --screen-w-active: 180px;
+    --card-gap: 24px;
+    gap: 40px;
+    padding: 72px 0;
+  }
+  .card {
+    gap: 16px;
+  }
+  .active {
+    gap: 24px;
+  }
+  .desc {
+    font-size: 13px;
+  }
+  .title {
+    font-size: 15px;
+  }
+  .active .desc {
+    font-size: 15px;
+  }
+  .active .title {
+    font-size: 20px;
+  }
+}

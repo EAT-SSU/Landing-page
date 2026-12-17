@@ -1,0 +1,37 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: var(--radius-button);
+  background: var(--color-brand-primary);
+  color: var(--color-text-inverse);
+  font-size: var(--fs-body2);
+  font-weight: 500;
+  line-height: var(--lh-body2);
+  white-space: nowrap;
+  transition: filter 0.15s ease;
+}
+
+.button:hover {
+  filter: brightness(0.95);
+}
+
+.sm {
+  padding: 8px 14px;
+  font-size: 15px;
+}
+
+/* Figma 56:6268 — 0 → 0 0 8px 6px rgba(102,212,194,.4), 1s, 반복 */
+.pulse {
+  animation: pulse 1s cubic-bezier(0.5, 0, 0.5, 1) infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    box-shadow: 0 0 0 0 rgba(102, 212, 194, 0.4);
+  }
+  to {
+    box-shadow: 0 0 8px 6px rgba(102, 212, 194, 0.4);
+  }
+}

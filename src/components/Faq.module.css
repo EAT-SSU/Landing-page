@@ -1,0 +1,139 @@
+/* Figma 56:6256 — y5300, h800, 좌우 160, 제목 열과 목록 사이 80 */
+.faq {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 80px;
+  max-width: var(--page-max);
+  min-height: 800px;
+  margin: 0 auto;
+  padding: 120px var(--page-gutter);
+}
+
+.titleCol {
+  flex: 1;
+  min-width: 0;
+}
+
+.list {
+  display: flex;
+  flex: 0 1 627px;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  border-radius: var(--radius-faq);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-faq);
+  transition: box-shadow 0.2s ease;
+}
+
+.open {
+  box-shadow: var(--shadow-faq-open);
+}
+
+.heading {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: var(--radius-faq);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-brand-secondary);
+  color: var(--color-brand-primary);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.questionText {
+  flex: 1;
+  font-size: var(--fs-body2);
+  font-weight: 500;
+  line-height: var(--lh-body2);
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-icon-bg);
+  transition: transform 0.25s ease;
+}
+
+.open .icon {
+  transform: rotate(-45deg);
+}
+
+.answer {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 28px 20px;
+  font-size: var(--fs-body4);
+  font-weight: 500;
+  line-height: var(--lh-body);
+  color: var(--color-text-alternative);
+}
+
+.pending {
+  color: var(--color-text-assistive);
+}
+
+@media (max-width: 960px) {
+  .faq {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+    min-height: 0;
+    padding: 72px 20px;
+  }
+  .list {
+    flex: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .question {
+    padding: 10px 12px;
+  }
+  .badge,
+  .icon {
+    width: 32px;
+    height: 32px;
+  }
+  .badge {
+    font-size: 16px;
+  }
+  .icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .answer {
+    padding: 4px 16px 16px;
+    font-size: 15px;
+  }
+}
