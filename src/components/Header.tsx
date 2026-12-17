@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { brand, header } from '../content';
-import Button from './Button';
+import AppDownloadButton from './AppDownloadButton';
 import styles from './Header.module.css';
 
 /** 상단 고정 헤더. 스크롤하면 반투명 민트 유리 배경으로 바뀝니다 (Figma 56:6882). */
@@ -20,7 +20,7 @@ export default function Header() {
         <a href="#top" className={styles.logo} aria-label={`${brand.name} 홈`}>
           <img src={brand.logo} alt={brand.logoAlt} width={200} height={50} />
         </a>
-        <Button href={header.cta.href}>{header.cta.label}</Button>
+        <AppDownloadButton label={header.cta.label} align="end" />
       </div>
     </header>
   );

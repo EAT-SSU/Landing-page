@@ -4,7 +4,6 @@
  *
  *   메인 프레임 3:1332 · 스크롤 상태 56:6882 · 컴포넌트 55:1611 · 앱 화면 56:4323
  *
- * `TODO(link)`: 디자인에 링크 대상이 정해지지 않은 곳입니다. 확정되면 href만 바꾸세요.
  * `TODO(copy)`: 디자인에 문구가 아직 없는 곳입니다.
  */
 
@@ -24,20 +23,27 @@ import updateMenuAlerts from './assets/updates/menu-alerts.webp';
 
 export type Link = { label: string; href: string; external?: boolean };
 
-/** 링크 대상. 디자인에 정의되지 않은 값은 '#'(TODO) 입니다. */
+/**
+ * 링크 대상. 출처: EAT-SSU 공식 GitHub (EAT-SSU/.github 프로필 README,
+ * Android strings.xml, iOS TextLiteral.swift) — 2026-12-17 확인.
+ */
 export const links = {
-  // TODO(link): 앱 스토어/플레이 스토어 또는 원링크 주소
-  appDownload: '#',
-  // TODO(link): "잇슈에서 찾아보기" 대상 (웹 서비스 또는 앱 딥링크)
-  explore: '#',
-  // TODO(link): 노션 리크루팅 페이지
-  recruit: '#',
-  // TODO(link): 약관/정책/문의/인스타그램
-  terms: '#',
-  privacy: '#',
-  contact: '#',
-  instagram: '#',
+  appStore: 'https://apps.apple.com/kr/app/id6472618331',
+  playStore: 'https://play.google.com/store/apps/details?id=com.eatssu.android',
+  recruit: 'https://eat-ssu.notion.site/1d2eeef75a1681ae800cf6ffa6faa37d',
+  terms: 'https://github.com/EAT-SSU/Docs/wiki/EAT%E2%80%90SSU-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%9D%B4%EC%9A%A9%EC%95%BD%EA%B4%80',
+  privacy:
+    'https://github.com/EAT-SSU/Docs/wiki/EAT%E2%80%90SSU-%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EC%B2%98%EB%A6%AC%EB%B0%A9%EC%B9%A8',
+  // 앱의 "문의하기"와 같은 카카오톡 채널
+  contact: 'https://pf.kakao.com/_ZlVAn',
+  instagram: 'https://www.instagram.com/eatssu.official/',
 } as const;
+
+/** 앱 다운로드 버튼: iOS·Android 기기는 해당 스토어로 바로, 그 외에는 두 스토어 중 고르게 합니다. */
+export const stores = [
+  { key: 'ios', label: 'App Store', href: links.appStore },
+  { key: 'android', label: 'Google Play', href: links.playStore },
+] as const;
 
 export const brand = {
   name: 'EAT-SSU',
@@ -46,13 +52,14 @@ export const brand = {
 };
 
 export const header = {
-  cta: { label: '앱 다운로드', href: links.appDownload },
+  cta: { label: '앱 다운로드' },
 };
 
 export const hero = {
   titleLines: ['오늘 뭐 먹지?', '고민은 EAT-SSU에서 끝.'],
   subtitle: '학식부터 주변 맛집까지. 오늘의 한 끼를 더 쉽게.',
-  cta: { label: '잇슈에서 찾아보기', href: links.explore },
+  // 앱 다운로드와 같은 동작 (앱에서 바로 찾아보기)
+  cta: { label: '잇슈에서 찾아보기' },
   image: heroPhones,
   imageAlt: 'EAT-SSU 앱의 학식 메뉴 화면과 리뷰 화면',
 };
@@ -240,9 +247,9 @@ export const footer = {
   tagline: '숭실대학교 식생활 플랫폼',
   name: 'EAT-SSU',
   links: [
-    { label: '이용약관', href: links.terms },
-    { label: '개인정보처리방침', href: links.privacy },
-    { label: '문의하기', href: links.contact },
+    { label: '이용약관', href: links.terms, external: true },
+    { label: '개인정보처리방침', href: links.privacy, external: true },
+    { label: '문의하기', href: links.contact, external: true },
     { label: '인스타그램', href: links.instagram, external: true },
   ] satisfies Link[],
   copyright: ['© 2026 EAT-SSU, All rights reserved.', '더 나은 캠퍼스 식생활을 위한 서비스, EAT-SSU'],

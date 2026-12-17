@@ -1,5 +1,5 @@
 import { hero } from '../content';
-import Button from './Button';
+import AppDownloadButton from './AppDownloadButton';
 import BrandText from './BrandText';
 import styles from './Hero.module.css';
 
@@ -17,7 +17,7 @@ export default function Hero() {
           </h1>
           <p className={styles.subtitle}>{hero.subtitle}</p>
         </div>
-        <Button href={hero.cta.href}>{hero.cta.label}</Button>
+        <AppDownloadButton label={hero.cta.label} />
       </div>
       <img className={styles.image} src={hero.image} alt={hero.imageAlt} width={565} height={577} fetchPriority="high" />
     </section>
