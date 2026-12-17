@@ -8,7 +8,7 @@
  * `TODO(copy)`: 디자인에 문구가 아직 없는 곳입니다.
  */
 
-import logo from './assets/brand/logo.png';
+import logo from './assets/brand/logo.svg';
 import heroPhones from './assets/hero/phones.webp';
 import partnerUniv from './assets/partners/univ.png';
 import partnerClubOn from './assets/partners/seoul-club-on.png';
