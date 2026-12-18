@@ -1,0 +1,40 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--header-height);
+  transition:
+    background-color 0.2s ease,
+    backdrop-filter 0.2s ease;
+}
+
+.scrolled {
+  background: rgba(238, 251, 248, 0.4);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5.5vw, 80px);
+}
+
+.logo img {
+  width: 200px;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  .logo img {
+    width: 128px;
+  }
+  .inner button {
+    padding: 8px 14px;
+    font-size: 15px;
+  }
+}
