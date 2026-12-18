@@ -23,23 +23,22 @@ import updateMenuAlerts from './assets/updates/menu-alerts.webp';
 
 export type Link = { label: string; href: string; external?: boolean };
 
-/**
- * 링크 대상. 출처: EAT-SSU 공식 GitHub (EAT-SSU/.github 프로필 README,
- * Android strings.xml, iOS TextLiteral.swift) — 2026-12-17 확인.
- */
+/** 링크 대상. 출처: 랜딩페이지 기능명세서 (2026-11-22 편집본). */
 export const links = {
-  appStore: 'https://apps.apple.com/kr/app/id6472618331',
+  appStore: 'https://apps.apple.com/kr/app/eat-ssu/id6472618331',
   playStore: 'https://play.google.com/store/apps/details?id=com.eatssu.android',
   recruit: 'https://eat-ssu.notion.site/1d2eeef75a1681ae800cf6ffa6faa37d',
-  terms: 'https://github.com/EAT-SSU/Docs/wiki/EAT%E2%80%90SSU-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%9D%B4%EC%9A%A9%EC%95%BD%EA%B4%80',
-  privacy:
-    'https://github.com/EAT-SSU/Docs/wiki/EAT%E2%80%90SSU-%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EC%B2%98%EB%A6%AC%EB%B0%A9%EC%B9%A8',
-  // 앱의 "문의하기"와 같은 카카오톡 채널
+  terms: 'https://eat-ssu.notion.site/1d2eeef75a16810da03ec33164a99c53',
+  privacy: 'https://eat-ssu.notion.site/1d2eeef75a1681d78e0ff7fb3315eb4b',
+  // 잇슈 카카오톡 채널
   contact: 'https://pf.kakao.com/_ZlVAn',
   instagram: 'https://www.instagram.com/eatssu.official/',
 } as const;
 
-/** 앱 다운로드 버튼: iOS·Android 기기는 해당 스토어로 바로, 그 외에는 두 스토어 중 고르게 합니다. */
+/**
+ * 앱 다운로드 버튼 (명세서 3장): macOS·iOS → App Store, Windows·Android → Google Play.
+ * 그 밖의 환경(Linux 등)에서는 두 스토어 중 고르는 메뉴를 엽니다.
+ */
 export const stores = [
   { key: 'ios', label: 'App Store', href: links.appStore },
   { key: 'android', label: 'Google Play', href: links.playStore },
@@ -221,11 +220,25 @@ export const faq = {
   /** 처음에 열려 있는 항목 (디자인 기준: 5번째). 없으면 -1 */
   initialOpenIndex: 4,
   items: [
-    // TODO(copy): Q1~Q4, Q6 답변이 디자인에 아직 없습니다.
-    { question: '어떤 학식 정보를 볼 수 있나요?', answer: null },
-    { question: '학식 리뷰는 어떻게 남기나요?', answer: null },
-    { question: '앱을 열지 않고 메뉴를 확인할 수 있나요?', answer: null },
-    { question: '우리 학과 제휴 혜택은 어디서 보나요?', answer: null },
+    // 답변 출처: 랜딩페이지 기능명세서 10장
+    {
+      question: '어떤 학식 정보를 볼 수 있나요?',
+      answer: ['교내 식당의 메뉴와 가격을 한눈에 비교하고, 운영시간과 위치까지 확인할 수 있어요.'],
+    },
+    {
+      question: '학식 리뷰는 어떻게 남기나요?',
+      answer: ['메뉴의 리뷰 화면에서 별점과 후기를 남길 수 있어요. 오늘 먹은 학식에 대한 솔직한 경험을 나눠주세요.'],
+    },
+    {
+      question: '앱을 열지 않고 메뉴를 확인할 수 있나요?',
+      answer: ['홈 화면 위젯으로 식당별 메뉴를 확인하고, 매일 오전 11시 푸시 알림도 받아볼 수 있어요.'],
+    },
+    {
+      question: '우리 학과 제휴 혜택은 어디서 보나요?',
+      answer: [
+        '제휴 지도에서 내 단과대와 학과의 제휴 매장, 위치, 혜택을 확인할 수 있어요. 네이버지도·카카오맵 버튼을 누르면 해당 가게의 상세정보로 바로 연결돼요.',
+      ],
+    },
     {
       question: '좋아하는 메뉴가 나오는 날 알림을 받을 수 있나요?',
       answer: [
@@ -233,7 +246,12 @@ export const faq = {
         '찜한 메뉴가 나오는 날 알림으로 알려드려요. 알림을 받으려면 푸시 알림을 허용해주세요.',
       ],
     },
-    { question: '한국어 외에 다른 언어도 지원하나요?', answer: null },
+    {
+      question: '한국어 외에 다른 언어도 지원하나요?',
+      answer: [
+        '영어, 일본어, 베트남어도 지원해 외국인 유학생과 교환학생도 편하게 이용할 수 있어요. 마이페이지에서 원하는 언어로 바꿔보세요.',
+      ],
+    },
   ] satisfies FaqItem[],
 };
 

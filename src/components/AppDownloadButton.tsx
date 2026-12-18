@@ -5,17 +5,17 @@ import styles from './AppDownloadButton.module.css';
 
 type Platform = 'ios' | 'android' | 'other';
 
+/** macOS·iOS(iPadOS 포함) → 'ios', Windows·Android → 'android', 그 외 → 'other' */
 function detectPlatform(): Platform {
   const ua = navigator.userAgent;
-  if (/android/i.test(ua)) return 'android';
-  // iPadOS 13+는 Mac처럼 보이므로 터치 지원 여부로 구분합니다.
-  if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+  if (/android/i.test(ua) || /Windows/i.test(ua)) return 'android';
+  if (/iPhone|iPad|iPod|Macintosh|Mac OS X/i.test(ua)) return 'ios';
   return 'other';
 }
 
 /**
- * 앱 다운로드 버튼. iOS·Android 기기는 해당 스토어로 바로 이동하고,
- * 데스크톱 등에서는 App Store / Google Play 중 고를 수 있는 메뉴를 엽니다.
+ * 앱 다운로드 버튼 (기능명세서 3장). 사용 환경에 맞는 스토어로 바로 이동하고,
+ * 판별할 수 없는 환경(Linux 등)에서는 App Store / Google Play 중 고르는 메뉴를 엽니다.
  */
 export default function AppDownloadButton({ label, align = 'start' }: { label: string; align?: 'start' | 'end' }) {
   const [open, setOpen] = useState(false);
@@ -42,7 +42,7 @@ export default function AppDownloadButton({ label, align = 'start' }: { label: s
     const platform = detectPlatform();
     const store = stores.find((s) => s.key === platform);
     if (store) {
-      window.location.href = store.href;
+      window.open(store.href, '_blank', 'noopener');
     } else {
       setOpen((v) => !v);
     }

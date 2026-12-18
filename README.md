@@ -33,16 +33,15 @@ npm run preview  # 빌드 결과 확인
 
 ## 아직 정해지지 않은 것 (TODO)
 
-- **FAQ 답변**: 5번째 질문만 답변이 있고 나머지 5개는 "답변을 준비하고 있어요."로 표시됩니다 → `faq.items[].answer`
 - **모바일 디자인**: Figma에 데스크톱(1440)만 있어 태블릿·모바일 배치는 임의로 정했습니다.
 
 ## 링크
 
-`src/content.ts`의 `links`에 모여 있고, EAT-SSU 공식 GitHub(프로필 README, Android `strings.xml`, iOS `TextLiteral.swift`)에서 가져왔습니다.
+`src/content.ts`의 `links`에 모여 있고, 랜딩페이지 기능명세서(2026-11-22 편집본)를 따릅니다.
 
-- 앱 다운로드 / 잇슈에서 찾아보기: iPhone·iPad는 App Store, Android는 Google Play로 바로 이동하고, PC에서는 두 스토어 중 고르는 메뉴가 열립니다.
+- 앱 다운로드 / 잇슈에서 찾아보기: macOS·iPhone·iPad는 App Store, Windows·Android는 Google Play로 새 탭에서 열리고, 판별할 수 없는 환경(Linux 등)에서는 두 스토어 중 고르는 메뉴가 열립니다.
 - 합류 하러 가기: 노션 리크루팅 페이지
-- 이용약관 · 개인정보처리방침: EAT-SSU/Docs 위키
+- 이용약관 · 개인정보처리방침: EAT-SSU 노션 페이지
 - 문의하기: 카카오톡 채널, 인스타그램: @eatssu.official
 
 ## 동작

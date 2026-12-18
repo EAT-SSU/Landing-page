@@ -1,5 +1,6 @@
 /* Figma 9:1728 — y100, h800, 좌우 160 */
 .hero {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -44,6 +45,31 @@
   color: var(--color-text-alternative);
 }
 
+.scrollCue {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
+  color: var(--color-text-default);
+  animation: cue 1.6s ease-in-out infinite;
+}
+
+@keyframes cue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 1;
+  }
+}
+
 .image {
   flex: 0 1 565px;
   width: 565px;
@@ -51,6 +77,9 @@
 }
 
 @media (max-width: 960px) {
+  .scrollCue {
+    display: none;
+  }
   .hero {
     flex-direction: column;
     justify-content: flex-start;

@@ -4,7 +4,7 @@ import styles from './Partners.module.css';
 /** Figma 9:1723 — 제휴 로고 3개 */
 export default function Partners() {
   return (
-    <section className={styles.partners} aria-label="함께하는 곳">
+    <section id="partners" className={styles.partners} aria-label="함께하는 곳">
       <ul className={styles.list}>
         {partners.map((p) => (
           <li key={p.name}>
