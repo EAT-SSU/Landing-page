@@ -18,7 +18,7 @@ npm run preview  # 빌드 결과 확인
 
 ## 배포 (Vercel)
 
-저장소를 Vercel에 연결하면 `vercel.json` 설정대로 `npm run build` → `dist/` 를 배포합니다. 환경 변수는 필요 없습니다.
+Vercel 프로젝트가 이 저장소와 연결되어 있고, **기본 브랜치 `develop`에 머지될 때만 프로덕션에 배포**됩니다. PR 브랜치는 Preview 배포로만 확인합니다. 규칙은 `AGENTS.md`를 따르세요. 환경 변수는 필요 없습니다.
 
 ## 디자인이 바뀌었을 때 고치는 곳
 
