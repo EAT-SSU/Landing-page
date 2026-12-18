@@ -1,0 +1,66 @@
+/* Figma 56:5971 — y3300, h1200, 제목과 이미지 사이 84 */
+.updates {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 84px;
+  min-height: 1200px;
+  padding: 120px 0;
+}
+
+.list {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  margin: 0;
+  padding: 0 20px;
+  list-style: none;
+}
+
+.image {
+  width: 320px;
+  border-radius: var(--radius-image);
+  box-shadow: var(--shadow-image);
+}
+
+@media (max-width: 1200px) {
+  .updates {
+    min-height: 0;
+    padding: 96px 0;
+    gap: 56px;
+  }
+  .list {
+    gap: 32px;
+  }
+  .image {
+    width: min(320px, 28vw);
+  }
+}
+
+@media (max-width: 640px) {
+  .updates {
+    min-height: 0;
+    gap: 40px;
+    padding: 72px 0;
+  }
+  /* 작은 화면: 가로로 넘겨보기 */
+  .list {
+    justify-content: flex-start;
+    gap: 16px;
+    padding: 12px 20px 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .list::-webkit-scrollbar {
+    display: none;
+  }
+  .list li {
+    flex: none;
+    scroll-snap-align: center;
+  }
+  .image {
+    width: 72vw;
+    max-width: 320px;
+  }
+}
