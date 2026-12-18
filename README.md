@@ -7,6 +7,19 @@ Figma 디자인을 기준으로 만들었습니다.
 - 폰트: [Pretendard](https://github.com/orioncactus/pretendard) (npm 패키지로 직접 포함, 외부 CDN 없음)
 - 정적 사이트라서 환경 변수나 서버가 필요 없습니다.
 
+## 화면
+
+| 데스크톱 (1440px) | 모바일 |
+| --- | --- |
+| <img src="docs/screenshots/desktop.webp" alt="데스크톱 첫 화면" width="560"> | <img src="docs/screenshots/mobile.webp" alt="모바일 첫 화면" width="220"> |
+
+<details>
+<summary>데스크톱 전체 페이지 보기</summary>
+
+<img src="docs/screenshots/desktop-full.webp" alt="데스크톱 전체 페이지">
+
+</details>
+
 ## 실행
 
 ```bash
